@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>住宅ローン借入限度額シミュレーター</title>
+    <meta name="claude:search" content="年収と年齢を入力すると、主要8金融機関の住宅ローン借入限度額を比較できるシミュレーターです。ペアローン・収入合算・単独を切り替え、審査金利や返済比率も調整できます。棒グラフと比較表で表示します。ローン借入可能額計算ツールに近い内容です。">
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'Noto Sans JP', 'sans-serif'] },
+                    colors: {
+                        navy: { 800: '#1e293b', 900: '#0f172a' },
+                        brand: { 50: '#f0f9ff', 100: '#e0f2fe', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root { color-scheme: light; box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+        html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+        body { font-family: 'Inter', 'Noto Sans JP', sans-serif; background-color: #f8fafc; }
+        body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: #0f172a; z-index: 40; }
+        .bar-fill { transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type="number"] { -moz-appearance: textfield; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <header class="bg-navy-900 text-white shadow-md sticky z-30" style="top: env(safe-area-inset-top, 0px)">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-brand-500 flex items-center justify-center shrink-0 shadow-sm">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-lg font-extrabold tracking-tight truncate">住宅ローン借入限度額シミュレーター</h1>
+                    <p class="text-[10px] sm:text-xs text-slate-300 truncate">主要8金融機関・最大50年対応（40年併記）</p>
+                </div>
+            </div>
+            <button id="openSettingsBtn" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-semibold transition-colors border border-white/15">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span>審査基準の微調整</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-0 pb-5 sm:pb-6 flex-1">
+        <div class="flex flex-col lg:flex-row gap-5 sm:gap-6 items-start">
+
+            <aside class="w-full lg:w-[440px] shrink-0 space-y-4">
+
+                <div class="bg-white rounded-xl p-1 shadow-sm border border-slate-200 grid grid-cols-3 gap-1">
+                    <button data-mode="pair" class="mode-tab py-1.5 px-2 rounded-lg text-[11px] sm:text-xs font-bold transition-all bg-navy-900 text-white shadow-sm">ペアローン</button>
+                    <button data-mode="combine" class="mode-tab py-1.5 px-2 rounded-lg text-[11px] sm:text-xs font-bold transition-all text-slate-600 hover:bg-slate-100">収入合算</button>
+                    <button data-mode="single" class="mode-tab py-1.5 px-2 rounded-lg text-[11px] sm:text-xs font-bold transition-all text-slate-600 hover:bg-slate-100">単独</button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+                    <div class="bg-white rounded-2xl p-2.5 sm:p-4 shadow-sm border border-slate-200 flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span>
+                                <h2 class="text-xs sm:text-sm font-extrabold text-navy-900">夫（申込者A）</h2>
+                            </div>
+                            <span class="hidden sm:inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-50 text-brand-700">主債務者</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1">年収（税込）</label>
+                                <div class="relative">
+                                    <input type="number" id="hIncome" value="600" min="0" max="5000" step="10"
+                                        class="w-full pl-3 pr-11 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none text-base font-extrabold text-navy-900 transition-all">
+                                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500">万円</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1">年齢</label>
+                                <div class="relative">
+                                    <input type="number" id="hAge" value="35" min="18" max="79" step="1"
+                                        class="w-full pl-3 pr-9 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none text-base font-extrabold text-navy-900 transition-all">
+                                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500">歳</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="wifeCard" class="bg-white rounded-2xl p-2.5 sm:p-4 shadow-sm border border-slate-200 flex flex-col justify-between transition-opacity">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span>
+                                <h2 class="text-xs sm:text-sm font-extrabold text-navy-900">妻（申込者B）</h2>
+                            </div>
+                            <span id="wifeBadge" class="hidden sm:inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-pink-50 text-pink-700">ペア債務者</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1">年収（税込）</label>
+                                <div class="relative">
+                                    <input type="number" id="wIncome" value="400" min="0" max="5000" step="10"
+                                        class="w-full pl-3 pr-11 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none text-base font-extrabold text-navy-900 transition-all">
+                                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500">万円</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1">年齢</label>
+                                <div class="relative">
+                                    <input type="number" id="wAge" value="35" min="18" max="79" step="1"
+                                        class="w-full pl-3 pr-9 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none text-base font-extrabold text-navy-900 transition-all">
+                                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500">歳</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-sm font-extrabold text-navy-900">詳細条件</h2>
+                        <button id="resetAllBtn" class="text-xs font-semibold text-slate-500 hover:text-brand-600 transition-colors">初期値に戻す</button>
+                    </div>
+                    <div class="bg-brand-50/60 rounded-xl p-3 border border-brand-100">
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5" for="desiredLoan">希望借入額</label>
+                        <div class="relative">
+                            <input type="number" id="desiredLoan" value="7000" min="0" step="100"
+                                class="w-full pl-3 pr-12 py-2 rounded-lg border border-slate-300 bg-white focus:border-brand-500 outline-none text-sm font-extrabold text-navy-900">
+                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-500">万円</span>
+                        </div>
+                        <p class="text-[10px] text-slate-500 mt-1">各金融機関の借入限度額との差額を表示します（0で非表示）</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+                        <label class="block text-xs font-bold text-slate-700 mb-2">既存の借入返済額（車・カードローン等）</label>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 mb-1">月々返済額</label>
+                                <div class="relative">
+                                    <input type="number" id="existingDebtMonthly" value="0" min="0" step="0.1"
+                                        class="w-full pl-2.5 pr-12 py-2 rounded-lg border border-slate-300 bg-white focus:border-brand-500 outline-none text-sm font-bold text-navy-900">
+                                    <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-500">万円/月</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 mb-1">年間返済額</label>
+                                <div class="relative">
+                                    <input type="number" id="existingDebtAnnual" value="0" min="0" step="1"
+                                        class="w-full pl-2.5 pr-12 py-2 rounded-lg border border-slate-300 bg-white focus:border-brand-500 outline-none text-sm font-bold text-navy-900">
+                                    <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-500">万円/年</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="flex-1 w-full min-w-0 space-y-5">
+
+                <div class="bg-gradient-to-br from-navy-900 to-navy-800 text-white rounded-2xl p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <div class="text-xs font-medium text-slate-300 mb-1">最大借入可能額</div>
+                        <div class="flex items-baseline gap-1.5">
+                            <span id="summaryMaxLoan" class="text-3xl sm:text-4xl font-extrabold tracking-tight">-</span>
+                            <span class="text-sm font-semibold text-slate-300">万円</span>
+                        </div>
+                    </div>
+                    <div class="text-left sm:text-right">
+                        <div id="summaryMaxBank" class="text-sm font-bold text-brand-100">-</div>
+                        <div id="summaryModeLabel" class="text-xs text-slate-300 mt-0.5">ペアローン試算</div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <h2 class="text-sm sm:text-base font-extrabold text-navy-900">金融機関別 借入限度額の比較</h2>
+                        <div class="inline-flex rounded-lg bg-slate-100 p-0.5 text-xs font-bold">
+                            <button id="sortDescBtn" class="px-2.5 py-1 rounded-md bg-white text-navy-900 shadow-sm">高い順</button>
+                            <button id="sortDefaultBtn" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-navy-900">標準順</button>
+                        </div>
+                    </div>
+                    <div id="chartContainer" class="space-y-3.5"></div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-2">
+                        <h2 class="text-sm sm:text-base font-extrabold text-navy-900">詳細比較一覧</h2>
+                        <span class="text-[11px] text-slate-500">※50年対応銀行は40年の金額も併記</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[680px]">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-600">
+                                    <th class="py-3 px-4">金融機関</th>
+                                    <th class="py-3 px-4 text-right">借入限度額</th>
+                                    <th class="py-3 px-4 text-center">借入期間</th>
+                                    <th class="py-3 px-4 text-center">審査金利 / 返済比率</th>
+                                    
+                                    <th class="py-3 px-4">特徴・備考</th>
+                                </tr>
+                            </thead>
+                            <tbody id="comparisonTableBody" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <p class="text-[11px] leading-relaxed text-slate-500 px-1">
+                    ※本シミュレーターは目安です。審査金利・返済比率・上限額は各金融機関の公表情報をもとにした概算値で、改定される場合があります。実際の借入可否・条件は金融機関の審査によります。
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-4xl max-h-[85vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-extrabold text-navy-900">審査基準の微調整</h3>
+                    <p class="text-xs text-slate-500">審査金利・返済比率・最大借入期間を変更して再計算できます</p>
+                </div>
+                <button id="closeSettingsBtn" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100" aria-label="閉じる">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto flex-1">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[600px]">
+                        <thead>
+                            <tr class="text-[11px] font-bold text-slate-600 border-b border-slate-200">
+                                <th class="py-2 pr-3">金融機関</th>
+                                <th class="py-2 px-2">審査金利(%)</th>
+                                <th class="py-2 px-2">返済比率(%)</th>
+                                <th class="py-2 px-2">最長期間(年)</th>
+                                <th class="py-2 px-2">完済時年齢(歳)</th>
+                                <th class="py-2 pl-2">上限額(万円)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="settingsTableBody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+                <button id="resetBanksBtn" class="text-xs font-bold text-slate-600 hover:text-navy-900">プリセット初期値に戻す</button>
+                <button id="applySettingsBtn" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold transition-colors">適用して閉じる</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // デフォルトの8金融機関プリセット
+        const DEFAULT_BANKS = [
+            { id: 'flat50', combineNote: '合算者の年収100%',   name: 'フラット50',       stressRate: 4.180, dti: 35, maxTerm: 50, maxAmount: 8000,  combineRatio: 1.0, pairSupported: false, memo: '長期固定金利。最大50年対応（40年も併記）。金利4.18%は2026年12月19日確認分（<a href=\"https://finance.docomo.ne.jp/flat35/product/flat50/\" target=\"_blank\" rel=\"noopener\" class=\"text-brand-600 underline\">ドコモ・ファイナンス</a>）。' },
+            { id: 'aeon', combineNote: '合算者の年収100%',     name: 'イオン銀行',       stressRate: 3.500, dti: 45, maxTerm: 50, maxAmount: 10000, combineRatio: 1.0, pairSupported: true,  memo: '返済比率が高め（45%）で借入余力が大きい。' },
+            { id: 'yokohama', spouseCapMain: 0.5, combineNote: '主債務者の年収の50%or<br>合算者の年収の低い方', name: '横浜銀行',         stressRate: 3.750, dti: 40, maxTerm: 40, maxAmount: 20000, combineRatio: 1.0, pairSupported: true,  maxFinalAge: 82, memo: '首都圏に強み。ペアローン・収入合算とも柔軟。完済時年齢は満82歳まで。' },
+            { id: 'sumishin', spouseRatio: 0.5, combineNote: '合算者の年収50%', name: 'ドコモSMTB',       stressRate: 3.250, dti: 40, maxTerm: 50, maxAmount: 20000, combineRatio: 1.0, pairSupported: true,  memo: '審査金利が低め。最大50年対応（40年も併記）。' },
+            { id: 'jibun', spouseCapMain: 0.5, combineNote: '主債務者の年収の50%or<br>合算者の年収の低い方',    name: 'auじぶん銀行',     stressRate: 3.830, dti: 35, maxTerm: 50, maxAmount: 20000, combineRatio: 1.0, pairSupported: true,  memo: '最大50年対応（40年も併記）。団信が充実。' },
+            { id: 'resona', spouseCapMain: 1.0, combineNote: '主債務者の年収の100%or<br>合算者の年収の低い方',   name: 'りそな銀行',       stressRate: 3.500, dti: 40, maxTerm: 40, maxAmount: 10000, combineRatio: 1.0, pairSupported: true,  memo: '団信革命など保障プランが豊富。' },
+            { id: 'mizuho', combineNote: '合算者の年収100%',   name: 'みずほ銀行',       stressRate: 3.750, dti: 40, maxTerm: 35, maxAmount: 10000, combineRatio: 1.0, pairSupported: true,  memo: 'メガバンクならではの安心感と全国対応。' },
+            { id: 'kiraboshi', combineNote: '合算者の年収100%',name: 'きらぼし銀行',     stressRate: 3.125, dti: 35, maxTerm: 35, maxAmount: 10000, combineRatio: 1.0, pairSupported: true,  memo: '審査金利3.125%と低水準で試算しやすい。' },
+            
+        ];
+
+        let banks = JSON.parse(JSON.stringify(DEFAULT_BANKS));
+        let currentMode = 'pair'; // 'pair' | 'combine' | 'single'
+        let currentSort = 'desc'; // 'desc' | 'default'
+
+        const els = {
+            hIncome: document.getElementById('hIncome'),
+            hAge: document.getElementById('hAge'),
+            wIncome: document.getElementById('wIncome'),
+            wAge: document.getElementById('wAge'),
+            wifeCard: document.getElementById('wifeCard'),
+            wifeBadge: document.getElementById('wifeBadge'),
+            existingDebtMonthly: document.getElementById('existingDebtMonthly'),
+            existingDebtAnnual: document.getElementById('existingDebtAnnual'),
+            summaryMaxLoan: document.getElementById('summaryMaxLoan'),
+            summaryMaxBank: document.getElementById('summaryMaxBank'),
+            summaryModeLabel: document.getElementById('summaryModeLabel'),
+            chartContainer: document.getElementById('chartContainer'),
+            comparisonTableBody: document.getElementById('comparisonTableBody'),
+            sortDescBtn: document.getElementById('sortDescBtn'),
+            sortDefaultBtn: document.getElementById('sortDefaultBtn'),
+            resetAllBtn: document.getElementById('resetAllBtn'),
+            openSettingsBtn: document.getElementById('openSettingsBtn'),
+            closeSettingsBtn: document.getElementById('closeSettingsBtn'),
+            settingsModal: document.getElementById('settingsModal'),
+            settingsTableBody: document.getElementById('settingsTableBody'),
+            resetBanksBtn: document.getElementById('resetBanksBtn'),
+            applySettingsBtn: document.getElementById('applySettingsBtn'),
+            desiredLoan: document.getElementById('desiredLoan'),
+            modeTabs: document.querySelectorAll('.mode-tab')
+        };
+
+        const MAX_AGE = 79;
+        const MIN_AGE = 18;
+        const FINAL_AGE = 79; // 完済時年齢の上限（80歳未満＝79歳まで）
+
+        function openModal() {
+            renderSettingsTable();
+            els.settingsModal.classList.remove('hidden');
+            els.settingsModal.classList.add('flex');
+        }
+        function closeModal() {
+            els.settingsModal.classList.add('hidden');
+            els.settingsModal.classList.remove('flex');
+        }
+
+        // 金利フォーマット（小数第3位が0でなければ3桁表示）
+        function formatRate(rate) {
+            const num = Number(rate);
+            const s3 = num.toFixed(3);
+            if (s3.endsWith('0')) return num.toFixed(2);
+            return s3;
+        }
+
+        // 元利均等返済での借入限度額計算（万円・1万円単位切り捨て）
+        function calculateMaxLoan(incomeMan, existingAnnualDebtMan, dtiPercent, stressRatePercent, years) {
+            if (incomeMan <= 0 || years <= 0) return 0;
+            const maxAnnualPayment = incomeMan * (dtiPercent / 100) - existingAnnualDebtMan;
+            if (maxAnnualPayment <= 0) return 0;
+            const monthlyPayment = maxAnnualPayment / 12;
+            const r = (stressRatePercent / 100) / 12;
+            const n = years * 12;
+            const loanMan = r === 0
+                ? monthlyPayment * n
+                : monthlyPayment * (1 - Math.pow(1 + r, -n)) / r;
+            return Math.max(0, Math.floor(loanMan));
+        }
+
+        // 実行金利での月々返済額目安（円）
+        function calculateMonthlyPaymentYen(loanMan, annualRatePercent, years) {
+            if (loanMan <= 0 || years <= 0) return 0;
+            const principal = loanMan * 10000;
+            const r = (annualRatePercent / 100) / 12;
+            const n = years * 12;
+            if (r === 0) return Math.round(principal / n);
+            return Math.round(principal * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1));
+        }
+
+        // 収入合算時に加算する配偶者（合算者）の年収
+        function spouseIncome(bank, hIncome, wIncome) {
+            if (bank.spouseCapMain != null) return Math.min(hIncome * bank.spouseCapMain, wIncome);
+            return wIncome * (bank.spouseRatio ?? 1);
+        }
+
+        function readAge(el, fallback) {
+            const v = parseInt(el.value, 10);
+            if (isNaN(v)) return fallback;
+            return Math.max(MIN_AGE, Math.min(MAX_AGE, v));
+        }
+
+        // メインシミュレーション
+        function runSimulation() {
+            const hIncome = Math.max(0, parseFloat(els.hIncome.value) || 0);
+            const hAge = readAge(els.hAge, 35);
+            const wIncome = Math.max(0, parseFloat(els.wIncome.value) || 0);
+            const wAge = readAge(els.wAge, 35);
+            const existingDebt = Math.max(0, parseFloat(els.existingDebtAnnual.value) || 0);
+            const actualRate = 0.5;
+            const desired = Math.max(0, parseFloat(els.desiredLoan.value) || 0);
+            const diffHtml = (amt, cls = '') => {
+                if (desired <= 0) return '';
+                const d = amt - desired;
+                return d >= 0
+                    ? `<div class="${cls}"><span class="text-[11px] font-bold text-emerald-600">希望額より +${d.toLocaleString()}万円 余裕</span></div>`
+                    : `<div class="${cls}"><span class="text-[11px] font-bold text-rose-600">希望額まで ${Math.abs(d).toLocaleString()}万円 不足</span></div>`;
+            };
+
+            if (currentMode === 'single') {
+                els.wifeCard.classList.add('opacity-45', 'pointer-events-none');
+                els.summaryModeLabel.textContent = '夫・単独ローン試算';
+            } else if (currentMode === 'combine') {
+                els.wifeCard.classList.remove('opacity-45', 'pointer-events-none');
+                els.wifeBadge.textContent = '収入合算者';
+                els.summaryModeLabel.textContent = '収入合算試算';
+            } else {
+                els.wifeCard.classList.remove('opacity-45', 'pointer-events-none');
+                els.wifeBadge.textContent = 'ペア債務者';
+                els.summaryModeLabel.textContent = 'ペアローン試算';
+            }
+
+            const results = banks.map((bank, index) => {
+                const finalAge = bank.maxFinalAge ?? FINAL_AGE;
+                const hTerm = Math.max(0, Math.min(50, bank.maxTerm, finalAge - hAge));
+                const wTerm = Math.max(0, Math.min(50, bank.maxTerm, finalAge - wAge));
+
+                const calcForTermCap = (capYears) => {
+                    const ht = Math.min(capYears, hTerm);
+                    const wt = Math.min(capYears, wTerm);
+                    let amount = 0, term = ht, dti = bank.dti, memo = '';
+                    let isPairBreakdown = false, hLoan = 0, wLoan = 0;
+
+                    if (currentMode === 'single') {
+                        amount = Math.min(calculateMaxLoan(hIncome, existingDebt, bank.dti, bank.stressRate, ht), bank.maxAmount);
+                    } else if (currentMode === 'combine') {
+                        const combinedIncome = hIncome + spouseIncome(bank, hIncome, wIncome);
+                        amount = Math.min(calculateMaxLoan(combinedIncome, existingDebt, bank.dti, bank.stressRate, ht), bank.maxAmount);
+                        if (bank.combineNote) {
+                            memo = bank.combineNote;
+                        }
+                    } else if (!bank.pairSupported) {
+                        const combinedIncome = hIncome + spouseIncome(bank, hIncome, wIncome);
+                        amount = Math.min(calculateMaxLoan(combinedIncome, existingDebt, bank.dti, bank.stressRate, ht), bank.maxAmount);
+                        memo = 'ペアローン非対応のため収入合算で試算。' + bank.combineNote;
+                    } else {
+                        isPairBreakdown = true;
+                        hLoan = calculateMaxLoan(hIncome, existingDebt, bank.dti, bank.stressRate, ht);
+                        wLoan = calculateMaxLoan(wIncome, 0, bank.dti, bank.stressRate, wt);
+                        const totalRaw = hLoan + wLoan;
+                        const maxTotal = bank.maxAmount * 1.5;
+                        if (totalRaw > maxTotal && totalRaw > 0) {
+                            const scale = maxTotal / totalRaw;
+                            hLoan = Math.floor(hLoan * scale);
+                            wLoan = Math.floor(wLoan * scale);
+                        }
+                        amount = hLoan + wLoan;
+                        term = Math.max(ht, wt);
+                    }
+                    return { amount, term, dti, memo, isPairBreakdown, hLoan, wLoan, hTermUsed: ht, wTermUsed: wt };
+                };
+
+                const mainRes = calcForTermCap(50);
+                const res40 = (bank.maxTerm >= 50 && mainRes.term > 40) ? calcForTermCap(40) : null;
+
+                const monthlyFor = (r) => r.isPairBreakdown
+                    ? calculateMonthlyPaymentYen(r.hLoan, actualRate, r.hTermUsed) + calculateMonthlyPaymentYen(r.wLoan, actualRate, r.wTermUsed)
+                    : calculateMonthlyPaymentYen(r.amount, actualRate, r.term);
+
+                return {
+                    ...bank,
+                    originalIndex: index,
+                    loanAmount: mainRes.amount,
+                    appliedTerm: mainRes.term,
+                    appliedDTI: mainRes.dti,
+                    monthlyYen: monthlyFor(mainRes),
+                    effectiveMemo: mainRes.memo,
+                    isPairBreakdown: mainRes.isPairBreakdown,
+                    hLoan: mainRes.hLoan,
+                    wLoan: mainRes.wLoan,
+                    hTermUsed: mainRes.hTermUsed,
+                    wTermUsed: mainRes.wTermUsed,
+                    loanAmount40: res40 ? res40.amount : null,
+                    appliedTerm40: res40 ? res40.term : null,
+                    isPairBreakdown40: res40 ? res40.isPairBreakdown : false,
+                    hLoan40: res40 ? res40.hLoan : null,
+                    wLoan40: res40 ? res40.wLoan : null,
+                    hTermUsed40: res40 ? res40.hTermUsed : null,
+                    wTermUsed40: res40 ? res40.wTermUsed : null,
+                    monthlyYen40: res40 ? monthlyFor(res40) : null
+                };
+            });
+
+            const maxRes = results.reduce((a, b) => (b.loanAmount > a.loanAmount ? b : a), results[0]);
+            els.summaryMaxLoan.textContent = maxRes ? maxRes.loanAmount.toLocaleString() : '0';
+            els.summaryMaxBank.textContent = maxRes && maxRes.loanAmount > 0
+                ? `${maxRes.name}（${maxRes.isPairBreakdown ? `${maxRes.hTermUsed}年/${maxRes.wTermUsed}年` : `${maxRes.appliedTerm}年`}）` : '-';
+
+            const displayResults = [...results];
+            if (currentSort === 'desc') {
+                displayResults.sort((a, b) => b.loanAmount - a.loanAmount);
+            } else {
+                displayResults.sort((a, b) => a.originalIndex - b.originalIndex);
+            }
+
+            const chartMax = Math.max(1000, ...displayResults.map(r => r.loanAmount));
+            const badge50Html = '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700">50年</span>';
+
+            els.chartContainer.innerHTML = displayResults.map(res => {
+                
+                const isTop = maxRes && res.id === maxRes.id && res.loanAmount > 0;
+                
+                const pairGraphText = res.isPairBreakdown
+                    ? `<div class="text-[11px] text-slate-600 mt-1 flex flex-wrap gap-x-2">
+                           <span>夫 <strong class="text-brand-700">${res.hLoan.toLocaleString()}</strong>万円 (${res.hTermUsed}年)</span>
+                           <span>＋</span>
+                           <span>妻 <strong class="text-pink-600">${res.wLoan.toLocaleString()}</strong>万円 (${res.wTermUsed}年)</span>
+                       </div>` : '';
+                const pairGraph40Text = res.loanAmount40 !== null && res.isPairBreakdown40
+                    ? `<div class="text-[10px] text-slate-500 mt-0.5">
+                           夫 ${res.hLoan40.toLocaleString()}万円(${res.hTermUsed40}年) ＋ 妻 ${res.wLoan40.toLocaleString()}万円(${res.wTermUsed40}年)
+                       </div>` : '';
+                const bar40Html = res.loanAmount40 !== null ? `
+                    <div class="mt-1.5 pl-2 border-l-2 border-indigo-200">
+                        <div class="flex justify-between items-center text-[11px] text-slate-600 mb-0.5">
+                            <span>└ 40年借入の場合</span>
+                            <span class="font-bold text-indigo-700">合計 ${res.loanAmount40.toLocaleString()} <span class="font-normal text-slate-500">万円</span></span>
+                        </div>
+                        ${diffHtml(res.loanAmount40, 'text-right mb-0.5')}
+                        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="bar-fill h-full bg-indigo-400 rounded-full" style="width: ${Math.min(100, Math.round((res.loanAmount40 / chartMax) * 100))}%"></div>
+                        </div>
+                        
+                        ${pairGraph40Text}
+                    </div>` : '';
+
+                return `
+                    <div class="group">
+                        <div class="flex justify-between items-end mb-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-xs font-bold text-slate-700">${res.name}</span>
+                                ${res.maxTerm >= 50 ? badge50Html : ''}
+                                ${isTop ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-100 text-brand-700">最高額</span>' : ''}
+                            </div>
+                            <span class="text-sm font-extrabold ${isTop ? 'text-brand-700' : 'text-navy-900'} whitespace-nowrap">
+                                ${res.isPairBreakdown ? '<span class="text-[11px] font-bold text-slate-500 mr-1">合計</span>' : ''}${res.loanAmount.toLocaleString()} <span class="text-[11px] font-normal text-slate-500">万円</span>
+                            </span>
+                        </div>
+                        ${diffHtml(res.loanAmount, 'text-right mb-1')}
+                        <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="bar-fill h-full ${isTop ? 'bg-brand-500' : 'bg-navy-800'} rounded-full" style="width: ${Math.min(100, Math.round((res.loanAmount / chartMax) * 100))}%"></div>
+                        </div>
+                        
+                        ${pairGraphText}
+                        ${bar40Html}
+                    </div>`;
+            }).join('');
+
+            els.comparisonTableBody.innerHTML = displayResults.map(res => {
+                const isTop = maxRes && res.id === maxRes.id && res.loanAmount > 0;
+                const pairAmountHtml = res.isPairBreakdown
+                    ? `<div class="text-[11px] font-normal text-slate-600 mt-0.5">夫 ${res.hLoan.toLocaleString()}万 ＋ 妻 ${res.wLoan.toLocaleString()}万</div>` : '';
+                const pairAmount40Html = res.loanAmount40 !== null && res.isPairBreakdown40
+                    ? `<div class="text-[10px] font-normal text-indigo-600">(夫 ${res.hLoan40.toLocaleString()}万 ＋ 妻 ${res.wLoan40.toLocaleString()}万)</div>` : '';
+                const amount40Html = res.loanAmount40 !== null
+                    ? `<div class="text-[11px] font-bold text-indigo-700 mt-1">40年: ${res.loanAmount40.toLocaleString()}万円${pairAmount40Html}${diffHtml(res.loanAmount40, 'font-normal')}</div>` : '';
+                const termDisplay = res.isPairBreakdown
+                    ? `<div>夫 ${res.hTermUsed}年 / 妻 ${res.wTermUsed}年</div>`
+                    : `<div>${res.appliedTerm}年</div>`;
+                const term40Html = res.appliedTerm40 !== null
+                    ? (res.isPairBreakdown40
+                        ? `<div class="text-[11px] text-indigo-600 mt-1">(夫${res.hTermUsed40}年 / 妻${res.wTermUsed40}年)</div>`
+                        : `<div class="text-[11px] text-indigo-600 mt-1">(${res.appliedTerm40}年)</div>`)
+                    : '';
+                const monthly40Html = res.monthlyYen40 !== null
+                    ? `<div class="text-[11px] font-normal text-indigo-600 mt-1">40年: 約${res.monthlyYen40.toLocaleString()}円</div>` : '';
+                return `
+                    <tr class="hover:bg-slate-50 transition-colors ${isTop ? 'bg-brand-50/40' : ''}">
+                        <td class="py-3.5 px-4">
+                            <div class="font-bold text-navy-900 flex items-center gap-1.5 flex-wrap">
+                                ${res.name}
+                                ${res.maxTerm >= 50 ? badge50Html : ''}
+                                ${isTop ? '<span class="w-2 h-2 rounded-full bg-brand-500" title="最高額"></span>' : ''}
+                            </div>
+                        </td>
+                        <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                            <div>
+                                ${res.isPairBreakdown ? '<span class="text-[11px] font-bold text-slate-500 mr-1">合計</span>' : ''}
+                                <span class="text-base font-extrabold ${isTop ? 'text-brand-700' : 'text-navy-900'}">${res.loanAmount.toLocaleString()}</span>
+                                <span class="text-xs text-slate-500 ml-0.5">万円</span>
+                            </div>
+                            ${pairAmountHtml}
+                            ${diffHtml(res.loanAmount, 'mt-0.5')}
+                            ${amount40Html}
+                        </td>
+                        <td class="py-3.5 px-4 text-center whitespace-nowrap font-semibold text-slate-700">
+                            ${termDisplay}
+                            ${term40Html}
+                        </td>
+                        <td class="py-3.5 px-4 text-center whitespace-nowrap text-xs text-slate-600">
+                            <span class="font-semibold text-navy-900">${formatRate(res.stressRate)}%</span> / ${res.appliedDTI}%
+                        </td>
+                        
+                        <td class="py-3.5 px-4 text-xs text-slate-600 leading-relaxed">${res.effectiveMemo || '<span class="text-slate-300">-</span>'}</td>
+                    </tr>`;
+            }).join('');
+        }
+
+        // モーダル内テーブル描画
+        function renderSettingsTable() {
+            els.settingsTableBody.innerHTML = banks.map((bank, i) => `
+                <tr>
+                    <td class="py-2.5 pr-3 text-xs font-bold text-navy-900 whitespace-nowrap">${bank.name}</td>
+                    <td class="py-2.5 px-2">
+                        <input type="number" data-idx="${i}" data-field="stressRate" value="${bank.stressRate}" step="0.005" min="0.5" max="10"
+                            class="w-20 px-2 py-1 rounded-lg border border-slate-300 text-xs font-bold">
+                    </td>
+                    <td class="py-2.5 px-2">
+                        <input type="number" data-idx="${i}" data-field="dti" value="${bank.dti}" step="1" min="10" max="60"
+                            class="w-16 px-2 py-1 rounded-lg border border-slate-300 text-xs font-bold">
+                    </td>
+                    <td class="py-2.5 px-2">
+                        <input type="number" data-idx="${i}" data-field="maxTerm" value="${bank.maxTerm}" step="5" min="15" max="50"
+                            class="w-16 px-2 py-1 rounded-lg border border-slate-300 text-xs font-bold">
+                    </td>
+                    <td class="py-2.5 px-2">
+                        <input type="number" data-idx="${i}" data-field="maxFinalAge" value="${bank.maxFinalAge ?? FINAL_AGE}" step="1" min="60" max="90"
+                            class="w-16 px-2 py-1 rounded-lg border border-slate-300 text-xs font-bold">
+                    </td>
+                    <td class="py-2.5 pl-2">
+                        <input type="number" data-idx="${i}" data-field="maxAmount" value="${bank.maxAmount}" step="500" min="1000" max="50000"
+                            class="w-24 px-2 py-1 rounded-lg border border-slate-300 text-xs font-bold">
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // イベント登録
+        els.modeTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                currentMode = tab.dataset.mode;
+                els.modeTabs.forEach(t => {
+                    t.classList.remove('bg-navy-900', 'text-white', 'shadow-sm');
+                    t.classList.add('text-slate-600', 'hover:bg-slate-100');
+                });
+                tab.classList.add('bg-navy-900', 'text-white', 'shadow-sm');
+                tab.classList.remove('text-slate-600', 'hover:bg-slate-100');
+                runSimulation();
+            });
+        });
+
+        // 既存借入の連動（月々 → 年間、年間 → 月々）
+        els.existingDebtMonthly.addEventListener('input', () => {
+            const raw = els.existingDebtMonthly.value;
+            if (raw === '') {
+                els.existingDebtAnnual.value = '';
+            } else {
+                const monthly = parseFloat(raw) || 0;
+                els.existingDebtAnnual.value = Math.round(monthly * 12 * 10) / 10;
+            }
+            runSimulation();
+        });
+
+        els.existingDebtAnnual.addEventListener('input', () => {
+            const raw = els.existingDebtAnnual.value;
+            if (raw === '') {
+                els.existingDebtMonthly.value = '';
+            } else {
+                const annual = parseFloat(raw) || 0;
+                els.existingDebtMonthly.value = Math.floor((annual / 12) * 10) / 10;
+            }
+            runSimulation();
+        });
+
+        [els.hIncome, els.hAge, els.wIncome, els.wAge, els.desiredLoan].forEach(el => {
+            el.addEventListener('input', runSimulation);
+        });
+        // 年齢は入力を終えたときに範囲内へ補正して表示にも反映
+        [els.hAge, els.wAge].forEach(el => {
+            el.addEventListener('change', () => {
+                const v = parseInt(el.value, 10);
+                el.value = isNaN(v) ? (el === els.hAge ? 35 : 35) : Math.max(MIN_AGE, Math.min(MAX_AGE, v));
+                runSimulation();
+            });
+        });
+
+        els.sortDescBtn.addEventListener('click', () => {
+            currentSort = 'desc';
+            els.sortDescBtn.className = 'px-2.5 py-1 rounded-md bg-white text-navy-900 shadow-sm';
+            els.sortDefaultBtn.className = 'px-2.5 py-1 rounded-md text-slate-600 hover:text-navy-900';
+            runSimulation();
+        });
+
+        els.sortDefaultBtn.addEventListener('click', () => {
+            currentSort = 'default';
+            els.sortDefaultBtn.className = 'px-2.5 py-1 rounded-md bg-white text-navy-900 shadow-sm';
+            els.sortDescBtn.className = 'px-2.5 py-1 rounded-md text-slate-600 hover:text-navy-900';
+            runSimulation();
+        });
+
+        els.resetAllBtn.addEventListener('click', () => {
+            els.hIncome.value = 600;
+            els.hAge.value = 35;
+            els.wIncome.value = 400;
+            els.wAge.value = 35;
+            els.existingDebtMonthly.value = 0;
+            els.existingDebtAnnual.value = 0;
+            els.desiredLoan.value = 7000;
+            runSimulation();
+        });
+
+        // スマホ：「決定（改行）」を押したらキーボードを閉じる
+        document.querySelectorAll('input[type="number"]').forEach(el => el.setAttribute('enterkeyhint', 'done'));
+        document.addEventListener('focusin', (e) => {
+            if (e.target.matches('input[type="number"]')) e.target.setAttribute('enterkeyhint', 'done');
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && e.target.matches('input')) {
+                e.preventDefault();
+                e.target.blur();
+            }
+        });
+
+        // 入力欄にフォーカスしたら一旦空にし（以前の値は薄く表示）、何も入力せずに離れたら元の値に戻す
+        document.addEventListener('focusin', (e) => {
+            const t = e.target;
+            if (t.matches && t.matches('input[type="number"]')) {
+                t.dataset.prev = t.value;
+                t.placeholder = t.value;
+                t.value = '';
+            }
+        });
+        document.addEventListener('focusout', (e) => {
+            const t = e.target;
+            if (t.matches && t.matches('input[type="number"]') && t.dataset.prev !== undefined) {
+                if (t.value === '') t.value = t.dataset.prev;
+                delete t.dataset.prev;
+            }
+        });
+
+        // モード切替タブをヘッダー直下に固定（スクロールしても表示）
+        (function stickModeTabs() {
+            const header = document.querySelector('header');
+            const tabs = els.modeTabs[0].parentElement;
+            const container = document.querySelector('main > div');
+            const wrap = document.createElement('div');
+            wrap.className = 'sticky z-20 bg-slate-50 py-1.5 -mx-3 px-3 sm:-mx-6 sm:px-6';
+            wrap.style.top = 'calc(env(safe-area-inset-top, 0px) + var(--hdr, 64px))';
+            tabs.classList.add('lg:max-w-[440px]');
+            container.parentNode.insertBefore(wrap, container);
+            wrap.appendChild(tabs);
+            const setHdr = () => document.documentElement.style.setProperty('--hdr', header.offsetHeight + 'px');
+            setHdr();
+            window.addEventListener('resize', setHdr);
+            window.addEventListener('load', setHdr);
+        })();
+
+        els.openSettingsBtn.addEventListener('click', openModal);
+        els.closeSettingsBtn.addEventListener('click', closeModal);
+        els.settingsModal.addEventListener('click', (e) => {
+            if (e.target === els.settingsModal) closeModal();
+        });
+
+        els.resetBanksBtn.addEventListener('click', () => {
+            banks = JSON.parse(JSON.stringify(DEFAULT_BANKS));
+            renderSettingsTable();
+        });
+
+        els.applySettingsBtn.addEventListener('click', () => {
+            els.settingsTableBody.querySelectorAll('input').forEach(input => {
+                const idx = parseInt(input.dataset.idx, 10);
+                const field = input.dataset.field;
+                let val = parseFloat(input.value);
+                if (isNaN(val)) return;
+                const min = parseFloat(input.min), max = parseFloat(input.max);
+                if (!isNaN(min)) val = Math.max(min, val);
+                if (!isNaN(max)) val = Math.min(max, val);
+                banks[idx][field] = val;
+            });
+            closeModal();
+            runSimulation();
+        });
+
+        runSimulation();
+    </script>
+</body>
+</html>
