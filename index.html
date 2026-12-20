@@ -751,6 +751,25 @@
         });
 
         runSimulation();
+
+        // rates.json からフラット50の最新金利を読み込む（毎月1日にGitHub Actionsが更新）
+        async function loadRates() {
+            try {
+                const res = await fetch('rates.json?v=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) return;
+                const f = (await res.json()).flat50;
+                if (!f || typeof f.rate !== 'number' || f.rate < 1 || f.rate > 8) return;
+                const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(f.checkedAt || '');
+                const dateText = m ? `${m[1]}年${Number(m[2])}月${Number(m[3])}日` : '';
+                const memo = `長期固定金利。最大50年対応（40年も併記）。金利${formatRate(f.rate)}%は${dateText}確認分（<a href="${f.source}" target="_blank" rel="noopener" class="text-brand-600 underline">ドコモ・ファイナンス</a>）。`;
+                [DEFAULT_BANKS, banks].forEach(list => {
+                    const b = list.find(x => x.id === 'flat50');
+                    if (b) { b.stressRate = f.rate; b.memo = memo; }
+                });
+                runSimulation();
+            } catch (e) { /* 読み込めない場合は初期値のまま */ }
+        }
+        loadRates();
     </script>
 </body>
 </html>
