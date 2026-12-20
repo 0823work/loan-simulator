@@ -568,6 +568,7 @@
                         </td>
                         <td class="py-3.5 px-4 text-center whitespace-nowrap text-xs text-slate-600">
                             <span class="font-semibold text-navy-900">${formatRate(res.stressRate)}%</span> / ${res.appliedDTI}%
+                            ${res.checkedAt ? `<div class="text-[10px] text-slate-400 mt-0.5">${res.checkedAt} 確認</div>` : ''}
                         </td>
                         
                         <td class="py-3.5 px-4 text-xs text-slate-600 leading-relaxed">${res.effectiveMemo || '<span class="text-slate-300">-</span>'}</td>
@@ -764,7 +765,7 @@
                 const memo = `長期固定金利。最大50年対応（40年も併記）。金利${formatRate(f.rate)}%は${dateText}確認分（<a href="${f.source}" target="_blank" rel="noopener" class="text-brand-600 underline">ドコモ・ファイナンス</a>）。`;
                 [DEFAULT_BANKS, banks].forEach(list => {
                     const b = list.find(x => x.id === 'flat50');
-                    if (b) { b.stressRate = f.rate; b.memo = memo; }
+                    if (b) { b.stressRate = f.rate; b.memo = memo; b.checkedAt = (f.checkedAt || '').replace(/-/g, '/'); }
                 });
                 runSimulation();
             } catch (e) { /* 読み込めない場合は初期値のまま */ }
