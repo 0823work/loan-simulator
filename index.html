@@ -29,91 +29,6 @@
         input[type="number"]::-webkit-inner-spin-button,
         input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
         input[type="number"] { -moz-appearance: textfield; }
-    
-        /* ---- PDF出力（A4縦・1枚）用：画面に近いレイアウト ---- */
-        #printArea { display: none; font-family: 'Inter','Noto Sans JP','Noto Sans CJK JP',sans-serif; color: #1e293b; font-size: 11px; line-height: 1.4; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        #printArea * { box-sizing: border-box; }
-        #printArea .pa-head { background: #0f172a; color: #fff; border-radius: 10px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-        #printArea .pa-ico { width: 32px; height: 32px; border-radius: 9px; background: #0ea5e9; display: flex; align-items: center; justify-content: center; flex: none; }
-        #printArea .pa-title { font-size: 17px; font-weight: 800; letter-spacing: .01em; }
-        #printArea .pa-sub { font-size: 10px; color: #cbd5e1; margin-top: 1px; }
-        #printArea .pa-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 4px; margin-bottom: 8px; }
-        #printArea .pa-tabs span { text-align: center; padding: 7px 0; border-radius: 7px; font-size: 15px; font-weight: 800; color: #94a3b8; }
-        #printArea .pa-tabs span.on { background: #0f172a; color: #fff; }
-        #printArea .pa-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-        #printArea .pa-cards.one { grid-template-columns: 1fr; }
-        #printArea .pa-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 9px 12px; }
-        #printArea .pa-ch { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; margin-bottom: 6px; }
-        #printArea .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-        #printArea .badge { margin-left: auto; font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 5px; }
-        #printArea .pa-vals { display: flex; gap: 10px; }
-        #printArea .pa-f { flex: 1; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 5px 10px; }
-        #printArea .pa-f label { display: block; font-size: 10px; font-weight: 700; color: #64748b; }
-        #printArea .pa-val { font-size: 26px; font-weight: 800; color: #0f172a; line-height: 1.2; }
-        #printArea .pa-val small { font-size: 12px; font-weight: 700; color: #64748b; margin-left: 3px; }
-        #printArea .pa-cond { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-        #printArea .pa-cond .box { border: 1px solid #bae6fd; background: #f0f9ff; border-radius: 12px; padding: 7px 12px; }
-        #printArea .pa-cond .box.gray { border-color: #e2e8f0; background: #f8fafc; }
-        #printArea .pa-cond .t { font-size: 11px; font-weight: 800; color: #334155; }
-        #printArea .pa-cond .v { font-size: 20px; font-weight: 800; color: #0f172a; }
-        #printArea .pa-cond .v small { font-size: 11px; color: #64748b; margin-left: 2px; }
-        #printArea .pa-sum { background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; border-radius: 12px; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-        #printArea .pa-sum .big { font-size: 32px; font-weight: 800; letter-spacing: -.01em; }
-        #printArea .pa-chart { border: 1px solid #e2e8f0; border-radius: 12px; padding: 9px 14px 6px; }
-        #printArea .pa-ct { font-size: 13px; font-weight: 800; margin-bottom: 6px; }
-        #printArea .pa-row { padding: 6px 0 7px; border-top: 1px solid #e2e8f0; }
-        #printArea .pa-row:first-of-type { border-top: 0; }
-        #printArea .pa-rh { display: flex; justify-content: space-between; align-items: flex-end; }
-        #printArea .pa-rh b.n { font-size: 14px; }
-        #printArea .tag { font-size: 10px; font-weight: 700; padding: 0 5px; border-radius: 4px; margin-left: 4px; }
-        #printArea .t50 { background: #e0e7ff; color: #4338ca; }
-        #printArea .ttop { background: #e0f2fe; color: #0369a1; }
-        #printArea .amt { font-size: 19px; font-weight: 800; white-space: nowrap; }
-        #printArea .amt small { font-size: 11px; font-weight: 400; color: #64748b; }
-        #printArea .amt .lab { font-size: 11px; font-weight: 700; color: #64748b; margin-right: 3px; }
-        #printArea .ok { color: #059669; font-weight: 700; font-size: 11.5px; margin-left: auto; white-space: nowrap; }
-        #printArea .ng { color: #e11d48; font-weight: 700; font-size: 11.5px; margin-left: auto; white-space: nowrap; }
-        #printArea .pa-bar { height: 9px; background: #f1f5f9; border-radius: 9px; overflow: hidden; margin-top: 2px; }
-        #printArea .pa-bar i { display: block; height: 100%; border-radius: 9px; background: #1e293b; }
-        #printArea .pa-bar i.top { background: #0ea5e9; }
-        #printArea .pa-bar.thin { height: 6px; }
-        #printArea .pa-bar.thin i { background: #818cf8; }
-        #printArea .pa-r2 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 2px; }
-        #printArea .brk { font-size: 11.5px; color: #475569; }
-        #printArea .brk b.h { color: #0369a1; } #printArea .brk b.w { color: #db2777; }
-        #printArea .p40 { margin-top: 3px; padding-left: 7px; border-left: 2px solid #c7d2fe; }
-        #printArea .p40 .l { font-size: 11px; color: #475569; }
-        #printArea .p40 .l b { color: #4338ca; }
-        #printArea .meta { margin-top: 3px; font-size: 10.5px; color: #64748b; }
-        #printArea .meta b { color: #334155; font-weight: 700; }
-        #printArea .pnote { color: #64748b; font-size: 9px; margin-top: 6px; line-height: 1.4; }
-        /* 行レイアウト：名称｜金額｜詳細 の3列 */
-        #printArea .pa-ct { font-size: 15px; }
-        #printArea .pa-chart { padding: 10px 14px 4px; }
-        #printArea .pa-row { display: grid; grid-template-columns: 128px 205px 1fr; column-gap: 12px; align-items: start; padding: 8px 6px 9px; border-top: 1px solid #e2e8f0; }
-        #printArea .pa-row.tp { background: #f0f9ff; border-radius: 8px; }
-        #printArea .pa-row:first-of-type { border-top: 0; }
-        #printArea .nm { font-size: 17px; font-weight: 800; color: #0f172a; line-height: 1.25; }
-        #printArea .c1 .tag { font-size: 11px; margin: 3px 4px 0 0; display: inline-block; }
-        #printArea .c2 { text-align: right; }
-        #printArea .amt { font-size: 25px; font-weight: 800; color: #0f172a; white-space: nowrap; line-height: 1.15; }
-        #printArea .amt small { font-size: 12px; font-weight: 700; color: #64748b; margin-left: 2px; }
-        #printArea .amt .lab { font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px; }
-        #printArea .dd { line-height: 1.3; }
-        #printArea .ok, #printArea .ng { font-size: 12px; }
-        #printArea .a40 { margin-top: 3px; font-size: 12px; color: #4338ca; }
-        #printArea .a40 b { font-size: 15px; }
-        #printArea .c3 .brk { font-size: 13px; line-height: 1.4; }
-        #printArea .brk40 { font-size: 12px; color: #4338ca; margin-top: 3px; }
-        #printArea .c3 .meta { font-size: 11.5px; margin-top: 3px; line-height: 1.4; }
-        @media print {
-            @page { size: A4 portrait; margin: 8mm; }
-            html, body { background: #fff !important; }
-            :root { padding: 0 !important; }
-            body > *:not(#printArea) { display: none !important; }
-            body::before { display: none !important; }
-            #printArea { display: block; }
-        }
     </style>
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
@@ -316,8 +231,6 @@
             </section>
         </div>
     </main>
-
-    <div id="printArea"></div>
 
     <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-4xl max-h-[85vh] flex flex-col overflow-hidden">
@@ -836,100 +749,232 @@
             window.addEventListener('load', setHdr);
         })();
 
-        // ---- PDF出力（A4縦・1枚）----
-        function buildPrintArea(fit = true) {
-            const st = lastState;
-            const el = document.getElementById('printArea');
-            if (!st) return;
+        // ---- PDF出力（A4縦・1枚）：キャンバスに直接描画して、ブラウザごとの表示差をなくす ----
+        const PDF_FONT = '"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif';
+        const LW = 733; // 論理幅（A4の描画幅194mmに対応）
+
+        function renderReport(ctx, st, cardHint) {
+            const F = (w, s) => `${w} ${s}px ${PDF_FONT}`;
             const n = (v) => Number(v).toLocaleString();
+            const tw = (t, w, s) => { ctx.font = F(w, s); return ctx.measureText(t).width; };
+            const text = (t, x, y, w, s, color, align = 'left') => {
+                ctx.font = F(w, s); ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'alphabetic';
+                ctx.fillText(t, x, y);
+            };
+            const rr = (x, y, w, h, r, fill, stroke) => {
+                ctx.beginPath();
+                ctx.moveTo(x + r, y);
+                ctx.arcTo(x + w, y, x + w, y + h, r);
+                ctx.arcTo(x + w, y + h, x, y + h, r);
+                ctx.arcTo(x, y + h, x, y, r);
+                ctx.arcTo(x, y, x + w, y, r);
+                ctx.closePath();
+                if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+                if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+            };
+            // 複数の書式が混ざった1行
+            const runsW = (runs, size) => runs.reduce((a, r) => a + tw(r.t, r.w, size), 0);
+            const drawRuns = (runs, x, y, size) => {
+                let cx = x;
+                runs.forEach(r => { text(r.t, cx, y, r.w, size, r.c); cx += tw(r.t, r.w, size); });
+            };
+            // 項目を並べて、幅を超えたら折り返す
+            const wrapItems = (items, width, size) => {
+                const out = []; let curX = 0, line = 0;
+                const sep = [{ t: ' ／ ', w: 400, c: '#94a3b8' }];
+                const sepW = runsW(sep, size);
+                items.forEach((it, idx) => {
+                    const last = idx === items.length - 1;
+                    const wi = runsW(it, size);
+                    if (wi > width) {
+                        if (curX > 0) { line++; curX = 0; }
+                        const run = it[0]; let buf = '';
+                        for (const ch of run.t) {
+                            if (tw(buf + ch, run.w, size) > width) { out.push({ runs: [{ ...run, t: buf }], x: 0, line }); line++; buf = ch; } else buf += ch;
+                        }
+                        out.push({ runs: [{ ...run, t: buf }], x: 0, line });
+                        curX = width;
+                    } else {
+                        if (curX > 0 && curX + wi > width) { line++; curX = 0; }
+                        out.push({ runs: it, x: curX, line });
+                        curX += wi;
+                        if (!last) { out.push({ runs: sep, x: curX, line }); curX += sepW; }
+                    }
+                });
+                return { out, lines: line + 1 };
+            };
+
             const d = new Date();
             const dateText = `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
             const single = currentMode === 'single';
-            const tabs = [['pair', 'ペアローン'], ['combine', '収入合算'], ['single', '単独']]
-                .map(([k, t]) => `<span class="${k === currentMode ? 'on' : ''}">${t}</span>`).join('');
-
-            const card = (dot, label, badge, badgeCls, income, age) => `
-                <div class="pa-card">
-                    <div class="pa-ch"><i class="dot" style="background:${dot}"></i>${label}<span class="badge ${badgeCls}">${badge}</span></div>
-                    <div class="pa-vals">
-                        <div class="pa-f"><label>年収（税込）</label><div class="pa-val">${n(income)}<small>万円</small></div></div>
-                        <div class="pa-f"><label>年齢</label><div class="pa-val">${age}<small>歳</small></div></div>
-                    </div>
-                </div>`;
-            const cards = single
-                ? `<div class="pa-cards one">${card('#0ea5e9', '申込者', '単独', 'bb', st.hIncome, st.hAge)}</div>`
-                : `<div class="pa-cards">${card('#0ea5e9', '夫（申込者A）', '主債務者', 'bb', st.hIncome, st.hAge)}${card('#ec4899', '妻（申込者B）', currentMode === 'combine' ? '収入合算者' : 'ペア債務者', 'bp', st.wIncome, st.wAge)}</div>`;
-
-            const monthly = Math.floor((st.existingDebt / 12) * 10) / 10;
-            const cond = `
-                <div class="pa-cond">
-                    <div class="box"><div class="t">希望借入額</div><div class="v">${st.desired > 0 ? n(st.desired) : '未設定'}${st.desired > 0 ? '<small>万円</small>' : ''}</div></div>
-                    <div class="box gray"><div class="t">既存の借入返済額（車・カードローン等）</div><div class="v">${n(monthly)}<small>万円/月</small>　${n(st.existingDebt)}<small>万円/年</small></div></div>
-                </div>`;
-
             const termText = (r) => r.isPairBreakdown ? `夫${r.hTermUsed}年/妻${r.wTermUsed}年` : `${r.appliedTerm}年`;
-            const diffText = (amt) => {
-                if (st.desired <= 0) return '';
+            const diffInfo = (amt) => {
+                if (st.desired <= 0) return null;
                 const df = amt - st.desired;
-                return df >= 0 ? `<span class="ok">希望額より +${n(df)}万円 余裕</span>` : `<span class="ng">希望額まで ${n(Math.abs(df))}万円 不足</span>`;
+                return df >= 0 ? { t: `希望額より +${n(df)}万円 余裕`, c: '#059669' } : { t: `希望額まで ${n(Math.abs(df))}万円 不足`, c: '#e11d48' };
             };
-            const chartMax = Math.max(1000, ...st.displayResults.map(r => r.loanAmount));
-            const pct = (v) => Math.min(100, Math.round((v / chartMax) * 100));
 
-            const rows = st.displayResults.map(r => {
-                const isTop = st.maxRes && r.id === st.maxRes.id && r.loanAmount > 0;
-                const brk = r.isPairBreakdown
-                    ? `<div class="brk">夫 <b class="h">${n(r.hLoan)}</b>万円 (${r.hTermUsed}年) ＋ 妻 <b class="w">${n(r.wLoan)}</b>万円 (${r.wTermUsed}年)</div>` : '';
-                const brk40 = (r.loanAmount40 !== null && r.isPairBreakdown40)
-                    ? `<div class="brk40">└ 40年借入の場合：夫 ${n(r.hLoan40)}万 ＋ 妻 ${n(r.wLoan40)}万</div>` : '';
-                const a40 = r.loanAmount40 !== null
-                    ? `<div class="a40">40年：<b>${n(r.loanAmount40)}</b>万円</div><div class="dd">${diffText(r.loanAmount40)}</div>` : '';
-                const memo = r.effectiveMemo ? ` ／ ${r.effectiveMemo.replace(/<br>/g, ' ')}` : '';
-                return `
-                    <div class="pa-row ${isTop ? 'tp' : ''}">
-                        <div class="c1"><div class="nm">${r.name}</div><div>${r.maxTerm >= 50 ? '<span class="tag t50">50年</span>' : ''}${isTop ? '<span class="tag ttop">最高額</span>' : ''}</div></div>
-                        <div class="c2">
-                            <div class="amt">${r.isPairBreakdown ? '<span class="lab">合計</span>' : ''}${n(r.loanAmount)}<small>万円</small></div>
-                            <div class="dd">${diffText(r.loanAmount)}</div>
-                            ${a40}
-                        </div>
-                        <div class="c3">
-                            ${brk}${brk40}
-                            <div class="meta">期間 <b>${termText(r)}</b> ／ 審査金利 <b>${formatRate(r.stressRate)}%</b>${r.checkedAt ? `（${r.checkedAt} 確認）` : ''} ／ 返済比率 <b>${r.appliedDTI}%</b>${memo}</div>
-                        </div>
-                    </div>`;
-            }).join('');
+            let y = 0;
+            // --- ヘッダー ---
+            rr(0, y, LW, 52, 10, '#0f172a');
+            rr(14, y + 10, 32, 32, 9, '#0ea5e9');
+            ctx.save();
+            ctx.translate(21, y + 17); ctx.scale(18 / 24, 18 / 24);
+            ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.2; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+            ctx.stroke(new Path2D('M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z'));
+            ctx.restore();
+            text('住宅ローン借入限度額シミュレーター', 58, y + 24, 800, 17, '#ffffff');
+            text(`作成日：${dateText} ／ 主要8金融機関・最大50年対応（40年併記）`, 58, y + 41, 400, 10, '#cbd5e1');
+            y += 60;
 
+            // --- 借入方法 ---
+            rr(0.5, y + 0.5, LW - 1, 40, 10, '#ffffff', '#e2e8f0');
+            const cellW = (LW - 8 - 8) / 3;
+            [['pair', 'ペアローン'], ['combine', '収入合算'], ['single', '単独']].forEach(([k, t], i) => {
+                const cx = 4 + i * (cellW + 4);
+                const on = k === currentMode;
+                if (on) rr(cx, y + 4, cellW, 32, 7, '#0f172a');
+                text(t, cx + cellW / 2, y + 4 + 16 + 5.5, 800, 15, on ? '#ffffff' : '#94a3b8', 'center');
+            });
+            y += 48;
+
+            // --- 夫・妻（単独は申込者のみ）---
+            const cw = single ? LW : (LW - 8) / 2;
+            const card = (x, dot, label, badge, badgeBg, badgeFg, income, age) => {
+                rr(x + 0.5, y + 0.5, cw - 1, 91, 12, '#ffffff', '#e2e8f0');
+                ctx.beginPath(); ctx.arc(x + 16, y + 17, 5, 0, Math.PI * 2); ctx.fillStyle = dot; ctx.fill();
+                text(label, x + 28, y + 22, 800, 14, '#0f172a');
+                const bw = tw(badge, 700, 10) + 14;
+                rr(x + cw - 12 - bw, y + 9, bw, 16, 4, badgeBg);
+                text(badge, x + cw - 12 - bw / 2, y + 20.5, 700, 10, badgeFg, 'center');
+                const fw = (cw - 24 - 10) / 2;
+                [['年収（税込）', n(income), '万円', x + 12], ['年齢', String(age), '歳', x + 12 + fw + 10]].forEach(([lab, val, unit, fx]) => {
+                    rr(fx + 0.5, y + 30.5, fw - 1, 51, 9, '#f8fafc', '#e2e8f0');
+                    text(lab, fx + 10, y + 46, 700, 10, '#64748b');
+                    text(val, fx + 10, y + 73, 800, 26, '#0f172a');
+                    text(unit, fx + 10 + tw(val, 800, 26) + 3, y + 73, 700, 12, '#64748b');
+                });
+            };
+            if (single) card(0, '#0ea5e9', '申込者', '単独', '#e0f2fe', '#0369a1', st.hIncome, st.hAge);
+            else {
+                card(0, '#0ea5e9', '夫（申込者A）', '主債務者', '#e0f2fe', '#0369a1', st.hIncome, st.hAge);
+                card(cw + 8, '#ec4899', '妻（申込者B）', currentMode === 'combine' ? '収入合算者' : 'ペア債務者', '#fce7f3', '#be185d', st.wIncome, st.wAge);
+            }
+            y += 100;
+
+            // --- 希望借入額・既存借入 ---
+            const hw = (LW - 8) / 2;
+            rr(0.5, y + 0.5, hw - 1, 57, 12, '#f0f9ff', '#bae6fd');
+            text('希望借入額', 12, y + 19, 800, 11, '#334155');
+            if (st.desired > 0) {
+                text(n(st.desired), 12, y + 46, 800, 22, '#0f172a');
+                text('万円', 12 + tw(n(st.desired), 800, 22) + 3, y + 46, 700, 11, '#64748b');
+            } else text('未設定', 12, y + 46, 800, 20, '#94a3b8');
+            const ex = hw + 8;
+            const monthly = Math.floor((st.existingDebt / 12) * 10) / 10;
+            rr(ex + 0.5, y + 0.5, hw - 1, 57, 12, '#f8fafc', '#e2e8f0');
+            text('既存の借入返済額（車・カードローン等）', ex + 12, y + 19, 800, 11, '#334155');
+            let ux = ex + 12;
+            [[n(monthly), '万円/月'], [n(st.existingDebt), '万円/年']].forEach(([v, u]) => {
+                text(v, ux, y + 46, 800, 22, '#0f172a'); ux += tw(v, 800, 22) + 3;
+                text(u, ux, y + 46, 700, 11, '#64748b'); ux += tw(u, 700, 11) + 14;
+            });
+            y += 65;
+
+            // --- 最大借入可能額 ---
+            const g = ctx.createLinearGradient(0, y, LW, y + 78);
+            g.addColorStop(0, '#0f172a'); g.addColorStop(1, '#1e293b');
+            rr(0, y, LW, 78, 12, g);
+            text('最大借入可能額', 16, y + 22, 400, 11, '#cbd5e1');
+            const big = st.maxRes ? n(st.maxRes.loanAmount) : '0';
+            text(big, 16, y + 62, 800, 38, '#ffffff');
+            text('万円', 16 + tw(big, 800, 38) + 4, y + 62, 700, 13, '#cbd5e1');
             const maxName = st.maxRes && st.maxRes.loanAmount > 0 ? `${st.maxRes.name}（${termText(st.maxRes)}）` : '-';
-            const modeLabel = { pair: 'ペアローン試算', combine: '収入合算試算', single: '単独ローン試算' }[currentMode];
+            text(maxName, LW - 16, y + 38, 700, 13, '#e0f2fe', 'right');
+            text({ pair: 'ペアローン試算', combine: '収入合算試算', single: '単独ローン試算' }[currentMode], LW - 16, y + 56, 400, 11, '#cbd5e1', 'right');
+            y += 86;
 
-            el.innerHTML = `
-                <div class="pa-head">
-                    <div class="pa-ico"><svg width="18" height="18" fill="none" stroke="#fff" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg></div>
-                    <div><div class="pa-title">住宅ローン借入限度額シミュレーター</div><div class="pa-sub">作成日：${dateText} ／ 主要8金融機関・最大50年対応（40年併記）</div></div>
-                </div>
-                <div class="pa-tabs">${tabs}</div>
-                ${cards}
-                ${cond}
-                <div class="pa-sum">
-                    <div><div style="font-size:11px;color:#cbd5e1">最大借入可能額</div><span class="big">${st.maxRes ? n(st.maxRes.loanAmount) : 0}</span> <span style="font-size:13px;color:#cbd5e1">万円</span></div>
-                    <div style="text-align:right"><div style="font-weight:700;color:#e0f2fe;font-size:13px">${maxName}</div><div style="font-size:11px;color:#cbd5e1">${modeLabel}</div></div>
-                </div>
-                <div class="pa-chart">
-                    <div class="pa-ct">金融機関別 借入限度額の比較</div>
-                    ${rows}
-                </div>
-                <div class="pnote">※本シミュレーションは目安です。審査金利・返済比率・上限額は各金融機関の公表情報をもとにした概算値で、改定される場合があります。実際の借入可否・条件は金融機関の審査によります。</div>`;
+            // --- 金融機関別の比較 ---
+            const chartTop = y;
+            rr(0.5, y + 0.5, LW - 1, cardHint - 1, 12, '#ffffff', '#e2e8f0');
+            text('金融機関別 借入限度額の比較', 14, y + 26, 800, 15, '#0f172a');
+            let cy = y + 36;
+            const X1 = 20, R2 = 365, X3 = 377, W3 = 336;
+            st.displayResults.forEach((r, idx) => {
+                const isTop = st.maxRes && r.id === st.maxRes.id && r.loanAmount > 0;
+                // 右列（詳細）
+                const brkRuns = r.isPairBreakdown ? [[
+                    { t: '夫 ', w: 400, c: '#475569' }, { t: n(r.hLoan), w: 800, c: '#0369a1' },
+                    { t: `万円 (${r.hTermUsed}年) ＋ 妻 `, w: 400, c: '#475569' }, { t: n(r.wLoan), w: 800, c: '#db2777' },
+                    { t: `万円 (${r.wTermUsed}年)`, w: 400, c: '#475569' }]] : null;
+                const brk = brkRuns ? wrapItems(brkRuns, W3, 13) : null;
+                const brk40 = (r.loanAmount40 !== null && r.isPairBreakdown40)
+                    ? wrapItems([[{ t: `└ 40年借入の場合：夫 ${n(r.hLoan40)}万 ＋ 妻 ${n(r.wLoan40)}万`, w: 400, c: '#4338ca' }]], W3, 12) : null;
+                const items = [
+                    [{ t: '期間 ', w: 400, c: '#64748b' }, { t: termText(r), w: 700, c: '#334155' }],
+                    [{ t: '審査金利 ', w: 400, c: '#64748b' }, { t: `${formatRate(r.stressRate)}%`, w: 700, c: '#334155' }].concat(r.checkedAt ? [{ t: `（${r.checkedAt} 確認）`, w: 400, c: '#64748b' }] : []),
+                    [{ t: '返済比率 ', w: 400, c: '#64748b' }, { t: `${r.appliedDTI}%`, w: 700, c: '#334155' }]
+                ];
+                if (r.effectiveMemo) items.push([{ t: r.effectiveMemo.replace(/<br>/g, ' '), w: 400, c: '#64748b' }]);
+                const meta = wrapItems(items, W3, 11.5);
+                const h3 = (brk ? 20 * brk.lines : 0) + (brk40 ? 18 * brk40.lines : 0) + 17 * meta.lines + 2;
+                // 左列（名称・タグ）
+                const tags = [];
+                if (r.maxTerm >= 50) tags.push(['50年', '#e0e7ff', '#4338ca']);
+                if (isTop) tags.push(['最高額', '#e0f2fe', '#0369a1']);
+                const h1 = tags.length ? 44 : 24;
+                // 中列（金額）
+                const d1 = diffInfo(r.loanAmount);
+                const d40 = r.loanAmount40 !== null ? diffInfo(r.loanAmount40) : null;
+                const h2 = 30 + (d1 ? 16 : 0) + (r.loanAmount40 !== null ? 24 + (d40 ? 16 : 0) : 0);
+                const rowH = Math.max(h1, h2, h3) + 17;
 
-            // A4縦（余白8mm）に収まるよう、必要なら縮小して1枚にする
-            const W_MM = 194, MAX_H = 1056; // 281mm ≒ 1062px の少し内側
-            el.style.cssText = `display:block;position:absolute;left:-99999px;top:0;width:${W_MM}mm;zoom:1`;
-            if (!fit) return;
-            const h = el.offsetHeight;
-            let z = 1;
-            if (h > MAX_H) z = (MAX_H / h) * 0.985;
-            el.style.cssText = `zoom:${z};width:${W_MM / z}mm`;
-            window.__pdfZoom = z; window.__pdfH = h;
+                if (isTop) rr(14, cy, 705, rowH, 8, '#f0f9ff');
+                if (idx > 0 && !isTop) { ctx.fillStyle = '#e2e8f0'; ctx.fillRect(14, cy, 705, 1); }
+                const t = cy + 8;
+                // 左
+                text(r.name, X1, t + 17, 800, 17, '#0f172a');
+                let tx = X1;
+                tags.forEach(([lab, bg, fg]) => {
+                    const w = tw(lab, 700, 10.5) + 12;
+                    rr(tx, t + 27, w, 16, 4, bg);
+                    text(lab, tx + w / 2, t + 27 + 11.5, 700, 10.5, fg, 'center');
+                    tx += w + 5;
+                });
+                // 中
+                let my = t;
+                const unitW = tw('万円', 700, 12);
+                text('万円', R2, my + 24, 700, 12, '#64748b', 'right');
+                const amtS = n(r.loanAmount);
+                text(amtS, R2 - unitW - 2, my + 24, 800, 25, '#0f172a', 'right');
+                if (r.isPairBreakdown) text('合計', R2 - unitW - 2 - tw(amtS, 800, 25) - 5, my + 24, 700, 11, '#64748b', 'right');
+                my += 30;
+                if (d1) { text(d1.t, R2, my + 10, 700, 12, d1.c, 'right'); my += 16; }
+                if (r.loanAmount40 !== null) {
+                    my += 4;
+                    text('万円', R2, my + 15, 700, 12, '#4338ca', 'right');
+                    const a40 = n(r.loanAmount40);
+                    text(a40, R2 - tw('万円', 700, 12) - 2, my + 15, 800, 15, '#4338ca', 'right');
+                    text('40年：', R2 - tw('万円', 700, 12) - 2 - tw(a40, 800, 15) - 2, my + 15, 400, 12, '#4338ca', 'right');
+                    my += 20;
+                    if (d40) { text(d40.t, R2, my + 10, 700, 12, d40.c, 'right'); my += 16; }
+                }
+                // 右
+                let ry = t;
+                if (brk) { brk.out.forEach(p => drawRuns(p.runs, X3 + p.x, ry + 15 + p.line * 20, 13)); ry += 20 * brk.lines; }
+                if (brk40) { brk40.out.forEach(p => drawRuns(p.runs, X3 + p.x, ry + 13 + p.line * 18, 12)); ry += 18 * brk40.lines; }
+                meta.out.forEach(p => drawRuns(p.runs, X3 + p.x, ry + 12 + p.line * 17, 11.5));
+                cy += rowH;
+            });
+            const cardH = cy - chartTop + 6;
+            y = chartTop + cardH + 8;
+
+            // --- 注意書き ---
+            const note = '※本シミュレーションは目安です。審査金利・返済比率・上限額は各金融機関の公表情報をもとにした概算値で、改定される場合があります。実際の借入可否・条件は金融機関の審査によります。';
+            const nl = wrapItems([[{ t: note, w: 400, c: '#64748b' }]], LW, 9.5);
+            nl.out.forEach(p => drawRuns(p.runs, p.x, y + 9 + p.line * 13, 9.5));
+            y += nl.lines * 13 + 6;
+            return { H: y, cardH };
         }
 
         const loadScript = (src) => new Promise((resolve, reject) => {
@@ -944,19 +989,30 @@
         async function makePdf() {
             const btn = document.getElementById('pdfBtn');
             const out = document.getElementById('pdfResult');
-            const el = document.getElementById('printArea');
             const label = btn.innerHTML;
             btn.disabled = true;
             btn.textContent = 'PDFを作成中…';
             out.classList.add('hidden');
             try {
-                if (!window.html2canvas) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
                 if (!window.jspdf) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
                 runSimulation();
-                buildPrintArea(false);
-                if (document.fonts && document.fonts.ready) await document.fonts.ready;
-                const canvas = await html2canvas(el, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
-                el.style.cssText = '';
+                const st = lastState;
+                if (document.fonts && document.fonts.load) {
+                    const sample = '住宅ローン借入限度額シミュレーター作成日主要金融機関最大年対応併記ペア収入合算単独夫妻申込者主債務税込歳希望既存返済車カード等月々万円計余裕不足最高額期間審査金利比率確認非試算銀行比較本目安公表情報概算値改定場実際可否条件によります';
+                    await Promise.all([400, 700, 800].map(w => document.fonts.load(`${w} 16px "Noto Sans JP"`, sample).catch(() => null)));
+                    await document.fonts.ready;
+                }
+                const SC = 2.5;
+                const p1 = renderReport(document.createElement('canvas').getContext('2d'), st, 10);
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.round(LW * SC);
+                canvas.height = Math.round(p1.H * SC);
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.scale(SC, SC);
+                renderReport(ctx, st, p1.cardH);
+
                 const { jsPDF } = window.jspdf;
                 const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
                 const maxW = 194, maxH = 281; // A4（余白8mm）
@@ -969,8 +1025,7 @@
                 const d = new Date();
                 const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
                 pdfName = `住宅ローン借入限度額_${ymd}.pdf`;
-                const open = document.getElementById('pdfOpen');
-                open.href = pdfUrl;
+                document.getElementById('pdfOpen').href = pdfUrl;
                 const dl = document.getElementById('pdfDl');
                 dl.href = pdfUrl;
                 dl.download = pdfName;
@@ -978,7 +1033,6 @@
                 out.classList.remove('hidden');
             } catch (e) {
                 console.error(e);
-                el.style.cssText = '';
                 out.classList.add('hidden');
                 alert('PDFの作成に失敗しました。通信状況を確認してもう一度お試しください。');
             } finally {
@@ -994,9 +1048,9 @@
                 await navigator.share({ files: [new File([pdfBlob], pdfName, { type: 'application/pdf' })], title: '住宅ローン借入限度額' });
             } catch (e) { /* キャンセル時は何もしない */ }
         });
-        window.addEventListener('beforeprint', () => { runSimulation(); buildPrintArea(); });
 
-        els.openSettingsBtn.addEventListener('click', openModal);
+        
+els.openSettingsBtn.addEventListener('click', openModal);
         els.closeSettingsBtn.addEventListener('click', closeModal);
         els.settingsModal.addEventListener('click', (e) => {
             if (e.target === els.settingsModal) closeModal();
